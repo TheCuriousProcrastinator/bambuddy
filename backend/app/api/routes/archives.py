@@ -1034,6 +1034,9 @@ async def no_3mf_warning(
         PrintArchive.created_at >= cutoff,
         PrintArchive.deleted_at.is_(None),
         PrintArchive.extra_data.isnot(None),
+        # Printer-generated calibration G-code has no sliced 3MF.
+        # Preserve its history without reporting a storage fault.
+        func.lower(PrintArchive.filename) != "auto_cali_for_user_param.gcode",
     ]
     if user is not None and not can_read_all:
         conditions.append(PrintArchive.created_by_id == user.id)

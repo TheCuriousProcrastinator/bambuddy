@@ -1,3 +1,69 @@
+# Current development checkpoint - November 29, 2026
+
+This checkpoint supersedes earlier development status.
+
+## Repository and runtime
+
+- Repository: TheCuriousProcrastinator/bambuddy
+- Branch: upgrade/upstream-1.3.2
+- Application version: 1.3.2
+- Existing release tag: v1.3.2-custom.1
+- Development changes based on b4506b0590ea5aa2c6caaabc2c07d3f0079fdf97
+- Production host: Ninja
+- Validated image: bambuddy-local:1.3.2-calibration-warning-fix
+- Compose image alias: bambuddy-local:1.2.5.5-fnote
+- Rollback image: bambuddy-local:rollback-20261129-161242
+- No new release tag created.
+
+## Changes
+
+- HTTPS cloud project URLs no longer incorrectly classify
+  prints as stored exclusively on inaccessible internal storage.
+- Preserve normal FTPS lookup for cloud prints when external
+  storage is present or its status is unknown.
+- Exclude auto_cali_for_user_param.gcode calibration records
+  from missing-3MF warnings without deleting their history.
+- Preserve warnings for genuine missing model files.
+- Added ten regression test cases across both fixes.
+
+## Local recovery
+
+Recovered archives in place:
+- #36 Spanngenbox: 29.1 g deducted from F0010.
+- #37 Heart Pencil Stand: 56.5 g deducted from F0016.
+- #38 Christmas Tree: 85.19 g deducted from F0010.
+
+All three original sliced files and thumbnails restored.
+Missing inventory usage history restored.
+Verified resulting balances:
+- F0010: 885.71 g remaining.
+- F0016: 184.09 g remaining.
+
+Database backups and original files preserved on Ninja.
+These database repairs are not repository changes.
+
+## Validation
+
+- Focused automated regression suite: 130 tests passed.
+- Production Docker build passed.
+- Updated container deployed successfully.
+- Health endpoint returned healthy.
+- Archive warning API returned has_fallback=false.
+- Recovered archive thumbnails visually confirmed.
+- Manual end-to-end validation of new cloud prints deferred
+  explicitly by the user to avoid wasting filament.
+- Manual validation is not reported as passed.
+
+## Next steps
+
+During the next normal Bambu Studio print, verify automatic
+3MF retrieval, thumbnail creation and filament deduction.
+Investigate and make a corrective commit if necessary.
+No dedicated physical test print required.
+GitHub Actions remain manual-only.
+
+---
+
 # Current release checkpoint - November 27, 2026
 
 This section supersedes all historical branch, version,

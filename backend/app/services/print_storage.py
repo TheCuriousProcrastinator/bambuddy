@@ -148,6 +148,12 @@ def url_is_external_storage(project_url: str | None) -> bool | None:
     scheme = scheme.lower()
     if scheme == _EXTERNAL_STORAGE_SCHEME:
         return True
+
+    # HTTPS cloud downloads do not identify the printer's local
+    # storage destination. Preserve the normal FTPS lookup when
+    # external storage is present or its status is unknown.
+    if scheme == "https":
+        return None
     if scheme == _LOCAL_FILE_SCHEME:
         # Only a known-internal path is positive evidence of somewhere FTPS
         # cannot reach. Anything else is unknown, which sweeps -- this module

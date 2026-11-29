@@ -380,3 +380,33 @@ class TestTimelapseUsesTheNarrowerRule:
 
     def test_no_state_does_not(self):
         assert external_storage_present(None) is True
+
+
+class TestCloudPrintStorage:
+    URL = "https://example.com/models/Cube.3mf?signature=test"
+
+    def test_cloud_url_is_not_internal_storage(self):
+        assert url_is_external_storage(self.URL) is None
+
+    @pytest.mark.parametrize("reported", [True, False])
+    def test_cloud_print_with_card_sweeps(self, reported):
+        state = FakeState(
+            current_project_url=self.URL,
+            sdcard=True,
+            sdcard_reported=reported,
+        )
+        assert print_file_reachable_over_ftp(state).reachable
+
+    def test_cloud_print_with_unknown_card_status_sweeps(self):
+        state = FakeState(current_project_url=self.URL)
+        assert print_file_reachable_over_ftp(state).reachable
+
+    def test_cloud_print_with_empty_card_slot_still_skips(self):
+        state = FakeState(
+            current_project_url=self.URL,
+            sdcard=False,
+            sdcard_reported=True,
+        )
+        verdict = print_file_reachable_over_ftp(state)
+        assert not verdict.reachable
+        assert verdict.reason == REASON_NO_EXTERNAL_STORAGE
